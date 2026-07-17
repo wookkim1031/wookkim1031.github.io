@@ -1,0 +1,59 @@
+# Site settings
+title: "Wook Kim"
+name: "Wook Kim"
+description: >-
+  Notes and paper reviews on reinforcement learning, program synthesis, and more.
+locale: "en-US"
+url: "https://wookkim1031.github.io"
+repository: "wookkim1031/wookkim1031.github.io"
+teaser: # default teaser image for posts, e.g. /assets/images/default-teaser.jpg
+
+# Theme
+remote_theme: "mmistakes/minimal-mistakes"
+minimal_mistakes_skin: "default"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:title/
+paginate: 10
+paginate_path: /page:num/
+
+include:
+  - _pages
+
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-include-cache
+
+author:
+  name: "Wook Kim"
+  bio: "Notes on reinforcement learning, program synthesis, and papers I read."
+  links: []
+
+footer:
+  links: []
+
+defaults:
+  # _posts
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      comments: false
+      share: true
+      related: true
+      toc: true
+      toc_sticky: true
+  # _pages
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true

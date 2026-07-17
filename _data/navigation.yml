@@ -1,0 +1,35 @@
+# Top masthead nav (site-wide header)
+main:
+  - title: "Categories"
+    url: /categories/
+  - title: "About"
+    url: /about/
+
+# Sidebar category/subcategory nav, shown on /categories/ via `sidebar.nav: categories`.
+#
+# To add a category:
+#   - top-level entry with no `children`: give it a `url` pointing at its
+#     anchor on /categories/ (e.g. /categories/#program-synthesis), and tag
+#     posts with `categories: "Program Synthesis"`.
+#   - top-level entry WITH subcategories: list each subcategory under
+#     `children`, each with its own anchor `url`, and tag posts with the
+#     subcategory name only (e.g. `categories: PPO`).
+#
+# The anchor slug is the lowercase, dash-separated category name
+# (Jekyll's `slugify` filter), and must match the id generated on the
+# categories page for that exact `categories:` value used in post front matter.
+#
+# IMPORTANT: in a post's front matter, a multi-word category MUST be written
+# as a YAML list, e.g.:
+#   categories:
+#     - "Program Synthesis"
+# NOT `categories: "Program Synthesis"` — Jekyll splits a plain string value
+# on whitespace, silently turning that into two categories ("Program" and
+# "Synthesis").
+categories:
+  - title: "Reinforcement Learning"
+    children:
+      - title: "PPO"
+        url: /categories/#ppo
+  - title: "Program Synthesis"
+    url: /categories/#program-synthesis

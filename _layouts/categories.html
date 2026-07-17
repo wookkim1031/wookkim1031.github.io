@@ -1,0 +1,19 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+{% assign categories_list = site.categories | sort %}
+{% for category in categories_list %}
+  <section id="{{ category[0] | slugify }}">
+    <h2 class="archive__subtitle">
+      {{ category[0] }}
+      <small style="font-weight: normal;">({{ category[1].size }})</small>
+    </h2>
+    {% for post in category[1] %}
+      {% include archive-single.html type=entries_layout %}
+    {% endfor %}
+  </section>
+{% endfor %}
