@@ -1,4 +1,177 @@
----
-layout: home
-author_profile: true
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johan Kim: robots and AI assistants</title>
+<meta name="description" content="Johan Kim (Kiwook Kim) in Aachen teaches robots to see and walk, and builds AI assistants people can talk to.">
+<meta property="og:title" content="Johan Kim: robots and AI assistants">
+<meta property="og:description" content="I teach robots to see and walk, and build AI assistants people can talk to.">
+<meta property="og:image" content="https://wookkim1031.github.io/home/stairs.jpg">
+<meta property="og:url" content="https://wookkim1031.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310202f'/%3E%3Cpath d='M5 26v-6h7v-6h7V8h8' fill='none' stroke='%23ffce45' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="home/style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<nav class="wrap" aria-label="Main">
+<a class="name" href="#top">Johan Kim</a>
+<a href="#ai-village">AI Village</a><a href="#projects">Projects</a><a href="#agents">AI agents</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="/ppo-overview/">Notes</a><a href="https://github.com/wookkim1031">GitHub</a>
+</nav>
+<main id="top">
+
+<div class="wrap hero">
+<div>
+<h1>Johan Kim</h1>
+<p class="also">Kiwook Kim, Aachen, Germany</p>
+<p>I teach robots to see and walk, and build AI assistants people can talk to. For my master's thesis, a humanoid robot learns to climb stairs using only the depth camera in its head.</p>
+<div class="links"><a class="btn main" href="https://github.com/wookkim1031">GitHub</a><a class="btn" href="https://www.linkedin.com/in/kiwook-johan-kim-872a87304">LinkedIn</a></div>
+</div>
+<figure><video src="home/stairs.mp4" poster="home/stairs.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Simulated humanoid robot climbing stairs, with its depth camera image in the corner"></video>
+<figcaption>My thesis robot in simulation. The small picture is all it sees. The green figure is the walk it learns from. It finished 638 of 775 walks on new stairs; the real robot comes next. <a href="https://g1-on-the-stairs.vercel.app">Videos and results</a>, <a href="https://github.com/wookkim1031/g1-stair-training">GitHub</a></figcaption></figure>
+</div>
+
+<section id="ai-village" class="wrap">
+<h2>AI Village: a robot you can talk to</h2>
+<p class="lead">At AI Village I gave a Unitree G1 humanoid ears, a voice and something to say. It wakes up when you call its name, answers questions in German, waves and shakes hands. Visitors talked to it at several events in November and December. Everything runs on our own server, without a cloud service.</p>
+<h3>What happens after you ask a question</h3>
+<ol class="turn">
+<li><b>Hear</b><span class="what">Whisper writes down the sentence</span><span class="bar"><i style="left:0.0%;width:4.4%"></i></span><span class="sec">0.06 to 0.1 s</span></li>
+<li><b>Look up</b><span class="what">Finds the two best passages from about 170 web pages</span><span class="bar"><i style="left:4.4%;width:2.5%"></i></span><span class="sec">0.03 to 0.06 s</span></li>
+<li><b>Think</b><span class="what">Gemma 3 reads them and writes a short answer</span><span class="bar"><i style="left:6.8%;width:63.0%"></i></span><span class="sec">0.8 to 1.5 s</span></li>
+<li><b>Check</b><span class="what">A second model judges if the answer is safe</span><span class="bar"><i style="left:69.9%;width:11.0%"></i></span><span class="sec">about 0.2 s</span></li>
+<li><b>Speak</b><span class="what">Piper reads it aloud in German</span><span class="bar"><i style="left:80.8%;width:19.2%"></i></span><span class="sec">0.1 to 0.6 s</span></li>
+</ol>
+<p class="turnnote">One answer takes about 1.5 to 2 seconds on the server, plus half a second to notice that you have finished speaking. Bars show the middle of each measured range.</p>
+<div class="facts">
+<div><h3>Speech recognition</h3><p>I compared two models on 150 German sentences. Both got 5 % of the words wrong in a quiet room. The faster one answered real recordings from the robot in English, so I kept Whisper.</p></div>
+<div><h3>Answers from real sources</h3><p>The robot looks things up before it answers. After I cleaned the text collection, 49 of 50 test questions got the right answer, up from 45.</p></div>
+<div><h3>Safety</h3><p>A separate model checks each question and each answer. If one is harmful, the robot politely refuses. It judged 19 of 19 German test cases correctly.</p></div>
+<div><h3>Natural conversation</h3><p>It waits when you stop at "and" or "because", ignores its own voice, and feels through its arm motors when a handshake is over.</p></div>
+<div><h3>Who is speaking</h3><p>A voice print tells two visitors apart. This is an early experiment, tested on a handful of sentences.</p></div>
+<div><h3>Face recognition</h3><p>Greets people by name, but only after a spoken yes. It stores no photos, and "forget my face" deletes the entry. Built and tested on a sample picture, not yet used on the robot.</p></div>
+</div>
+<div class="go"><a href="https://wookkim1031.github.io/g1-setup/voice.html">How the voice works</a><a href="https://wookkim1031.github.io/g1-stair-training/speech.html">All speech tests</a><a href="https://wookkim1031.github.io/g1-stair-training/face.html">Face recognition</a><a href="https://github.com/wookkim1031/g1-setup">GitHub</a></div>
+<div class="now after">
+<article class="wide">
+<a href="https://aivillage-hall-twin.vercel.app"><img src="home/ai-village.jpg" width="800" height="450" loading="lazy" alt="Browser simulator: a humanoid robot walks through a 3D hall, with view buttons, a chat box and the robot's camera"></a>
+<div><h3>The hall as a virtual simulator</h3>
+<p>I scanned the AI Village hall with LiDAR and cameras and rebuilt it in 3D. Type or say where the virtual robot should go and watch it walk there. The same hall runs in Isaac Sim and MuJoCo.</p>
+<div class="go"><a href="https://aivillage-hall-twin.vercel.app">Try the simulator</a></div></div>
+</article>
+</div>
+</section>
+
+<section id="projects" class="wrap">
+<h2>Built and live</h2>
+<div class="now">
+<article class="wide">
+<a href="https://ksvaachen.de"><img src="home/ksv.jpg" width="1200" height="675" loading="lazy" alt="KSV Aachen homepage with a question box in Korean above a drawn Aachen skyline"></a>
+<div><h3>KSV Aachen assistant</h3>
+<p>A chat assistant on the website of the Korean student association. It answers questions about housing, visas and events in Korean, German and English, and the answer appears while it is being written. I built the assistant; the website is a team project.</p>
+<div class="go"><a href="https://ksvaachen.de">Open the website</a></div></div>
+</article>
+</div>
+</section>
+
+<section class="wrap">
+<h2>What I'm building now</h2>
+<div class="now">
+<article class="wide">
+<a href="https://aachen-christmas-3d.vercel.app"><img src="home/christmas.jpg" width="1400" height="788" alt="3D render of Aachen town hall and the Christmas market at dusk"></a>
+<div><h3>Aachen at Christmas, in 3D</h3>
+<p>The Christmas market and about 2 km of city centre, modelled in Blender from official map data. This is a render, not a photo. Flying through it in the browser comes next.</p>
+<div class="go"><a href="https://aachen-christmas-3d.vercel.app">See the pictures</a></div></div>
+</article>
+</div>
+</section>
+
+<section class="wrap">
+<h2>Robots that see, walk and grasp</h2>
+<div class="robots">
+<article><video src="home/physical-ai.mp4" poster="home/physical-ai.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Four simulated robot arms picking up and placing objects"></video>
+<h3>Physical AI Competition</h3>
+<p>Rank 8 as a solo entry. Two robot AI models share one graphics card, and a router picks between them.</p>
+<div class="go"><a href="https://wookkim1031.github.io/physical-ai-competition/">Write-up</a><a href="https://github.com/wookkim1031/physical-ai-competition">GitHub</a></div></article>
+<article><video src="home/paving.mp4" poster="home/paving.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Robot arm gripping a paving stone and swinging it over to the sand bed"></video>
+<h3>Paving the Way</h3>
+<p>A real robot arm picks paving stones by camera and lays them from a plan. Built with a hackathon team.</p>
+<div class="go"><a href="https://github.com/wookkim1031/paving-the-way">GitHub</a></div></article>
+<article><a href="https://wookkim1031.github.io/ur5-ros2-setup/"><img src="home/ur5.jpg" width="960" height="540" loading="lazy" alt="UR5 robot arm holding a red puck, with the pucks the camera found circled in green"></a>
+<h3>UR5 arm with ROS 2</h3>
+<p>A real arm finds pucks with a depth camera and picks them up. I wrote a full setup guide with photos.</p>
+<div class="go"><a href="https://wookkim1031.github.io/ur5-ros2-setup/">Setup guide</a><a href="https://github.com/wookkim1031/ur5-ros2-setup">GitHub</a></div></article>
+</div>
+<ul class="more">
+<li><a href="https://github.com/wookkim1031/robot-pizza-cup">Robot Pizza Cup</a><span>A robot arm puts cheese and pepperoni on a pizza. Hackathon team.</span></li>
+<li><a href="https://wookkim1031.github.io/g1-setup/">Unitree G1 guides</a><span>How to set up voice, mapping and simulation, written for beginners.</span></li>
+<li><a href="https://github.com/wookkim1031/quest-pose-recorder">Quest pose recorder</a><span>A web page that records head and hand movement on a Meta Quest 3.</span></li>
+</ul>
+</section>
+
+<section id="agents" class="wrap">
+<h2>How I work with AI agents</h2>
+<p class="lead">I set up small teams of AI coding agents. Every team has agents whose only job is to check.</p>
+<div class="team"><h3>Build</h3><ol><li>Planner</li><li>Builder</li><li class="check">Reviewer</li><li class="check">Tester</li></ol></div>
+<div class="team"><h3>Research</h3><ol><li class="many">Researchers</li><li class="check">Source critic</li><li class="check">Direction critic</li></ol></div>
+<div class="team"><h3>Write</h3><ol><li>Fact collector</li><li class="check">Number checker</li><li class="check">Examiner</li></ol></div>
+<p class="key"><i></i>only checks, never builds</p>
+</section>
+
+<section id="skills" class="wrap">
+<h2>Skills, and where I used them</h2>
+<table class="matrix">
+<thead><tr><th scope="col"><b class="vh">Project</b></th><th scope="col"><span>Learning</span></th><th scope="col"><span>Robot AI models</span></th><th scope="col"><span>Vision</span></th><th scope="col"><span>Simulation</span></th><th scope="col"><span>Real robot</span></th><th scope="col"><span>3D</span></th><th scope="col"><span>Web</span></th><th scope="col"><span>Language models</span></th><th scope="col"><span>Speech</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Talking robot</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td></tr>
+<tr><th scope="row">G1 on the stairs</th><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">Physical AI Competition</th><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">Robot Pizza Cup</th><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">Paving the Way</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">UR5 arm</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">AI Village simulator</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">Aachen at Christmas</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
+<tr><th scope="row">KSV Aachen assistant</th><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d"></i></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d on"></i><b class="vh">yes</b></td><td><i class="d"></i></td></tr>
+</tbody>
+</table>
+<dl class="tools">
+<div><dt>Robots</dt><dd>ROS 2, MoveIt 2, LiDAR, Unitree G1, UR5, ABB GoFa</dd></div>
+<div><dt>Speech and language</dt><dd>Whisper, Piper, Silero VAD, NVIDIA NeMo, Gemma, Ollama, RAG</dd></div>
+<div><dt>Learning</dt><dd>PyTorch, reinforcement learning, SmolVLA, Isaac Lab, MuJoCo</dd></div>
+<div><dt>Vision and 3D</dt><dd>Grounding DINO, SAM 2, COLMAP, OpenCV, Blender, three.js</dd></div>
+<div><dt>AI apps and web</dt><dd>AI agents, TypeScript, React, Docker</dd></div>
+<div><dt>Data</dt><dd>Python, SQL, dbt, Snowflake, Dagster, PyMC-Marketing</dd></div>
+</dl>
+</section>
+
+<section id="path" class="wrap">
+<h2>The steps so far</h2>
+<ol class="stairs">
+<li style="--n:0"><time>2022 to 2024</time><b>Uniklinik RWTH Aachen</b>Built the institute's web library and tutored statistics.</li>
+<li style="--n:1"><time>2023 to 2024</time><b>RWTH Software Engineering</b>Research assistant and bachelor's thesis.</li>
+<li style="--n:2"><time>2024 to 2025</time><b>Deutsche Bank</b>Data science for cash management.</li>
+<li style="--n:3"><time>2025</time><b>REWE Group</b>A model of what each advertising channel brings in.</li>
+<li style="--n:4"><time>2026</time><b>OSPHIM</b>Automated sales data between two systems.</li>
+<li style="--n:5"><svg viewBox="-30 -108 60 108" aria-hidden="true"><g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0-44-12-24-16-4M0-44 14-26 12-4M0-74 10-56 24-52M0-74-10-56-4-42"/><path d="M0-76V-46" stroke-width="15"/><rect x="-8" y="-104" width="17" height="17" rx="6" fill="currentColor" stroke="none"/></g></svg><time>Since Nov 2026</time><b>Fraunhofer FIT and AI Village</b>Thesis on humanoid robots. Voice assistant and 3D map of the hall.</li>
+</ol>
+<p class="edu"><b>Studies:</b> M.Sc. Computer Science at RWTH Aachen (now), B.Sc. Computer Science at RWTH Aachen (2025). Seminar paper on speech recognition models (2025).</p>
+<p class="edu"><b>Languages:</b> Korean, English, German, Chinese.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div class="links"><a class="btn main" href="https://github.com/wookkim1031">GitHub</a><a class="btn" href="https://www.linkedin.com/in/kiwook-johan-kim-872a87304">LinkedIn</a></div>
+<p>Study notes: <a href="/ppo-overview/">PPO explained</a>, <a href="/ppo-code/">PPO in code</a>. <button id="pause" type="button" aria-pressed="false">Pause all videos</button></p>
+<p>Map data for the Christmas model: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Geobasis NRW. Not affiliated with the city of Aachen.</p>
+</div></footer>
+<script>
+const vids=[...document.querySelectorAll('video')],btn=document.getElementById('pause');
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;const seen=new Set();
+function sync(){vids.forEach(v=>!paused&&seen.has(v)?v.play().catch(()=>{}):v.pause());btn.textContent=paused?'Play all videos':'Pause all videos';btn.setAttribute('aria-pressed',paused)}
+btn.onclick=()=>{paused=!paused;sync()};
+vids.forEach(v=>v.onclick=()=>{paused=!paused;sync()});
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));sync()},{threshold:.25});
+vids.forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
